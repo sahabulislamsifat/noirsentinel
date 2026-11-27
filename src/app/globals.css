@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syncopate), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+:root {
+  --surface-bg: #050505;
+  --ink-primary: #f4f4f6;
+  --ink-secondary: #9ca3af;
+  --ink-muted: #6b7280;
+  --hud-bg: rgba(8, 9, 12, 0.78);
+  --hud-border: rgba(255, 255, 255, 0.24);
+  --hud-bracket: #ffffff;
+  --glass-bg: rgba(14, 15, 20, 0.64);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-hover: rgba(255, 255, 255, 0.12);
+  --accent-signal: #38bdf8;
+  --grid-opacity: 0;
+}
+
+html {
+  background-color: #050505;
+  color: #f4f4f6;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--surface-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 12, 14, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 12, 14, 0.09) 1px, transparent 1px),
+    linear-gradient(to right, rgba(11, 12, 14, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 12, 14, 0.035) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: center center;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ensure GSAP ScrollTrigger pin wrapper never intercepts OrbitControls pointer drags */
+.pin-spacer {
+  pointer-events: none;
+}
+
+/* Custom sleek scrollbar aligned with dark/light surface */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 134, 146, 0.35);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
